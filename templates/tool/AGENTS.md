@@ -56,8 +56,12 @@ A few principles for how to actually do the work. Drawn from Andrej Karpathy's g
 
 ## Git Operations
 
-- Pushing to `main` is fine — no special authorization gate. Push as part of the normal flow, don't pause to ask.
-- After completing a fix or feature, default sequence is: run tests → verify the change actually works end-to-end → commit → push, unless told otherwise.
+Split memory vs product — do not treat them the same:
+
+- **Memory commits** (`01-context/*`, including archives, plus orientation-only edits to `AGENTS.md`): allowed without asking. Prefer small `checkpoint:` / `decision:` / `insight:` / `trim-state:` commits. **Push memory commits** so other surfaces see them.
+- **Product / deliverable / code commits:** ask first unless {{PRINCIPAL_USER_FIRST}} already said to commit/push, or this project's AGENTS overrides for that work.
+- **Nested repos:** follow **that** repo's AGENTS / CONTRIBUTING / branch rules (PR required vs push-to-main).
+- After a code fix or feature (once approved to commit): run tests → verify end-to-end → commit → push (or open PR), per that repo's rules.
 
 ## File Editing
 
@@ -70,11 +74,11 @@ A few principles for how to actually do the work. Drawn from Andrej Karpathy's g
 
 | If you need to know... | Read this |
 |---|---|
-| What's happening *right now* — in-progress work, awaiting decisions, deployed state | `01-context/state.md` |
+| What's happening *right now* — in-progress work, awaiting decisions, deployed state | `01-context/state.md` (≤150 lines; archive overflow is in `state-archive.md` — do not load archive at session start) |
 | What this tool is, who uses it, scope boundaries | `01-context/tool-charter.md` |
 | What's being built and the timeline | `01-context/project-scope.md` |
 | What's been decided and what's still open | `01-context/decisions-log.md` |
-| What previous sessions worked on (chronology) | `01-context/activity-log.md` |
+| What previous sessions worked on (chronology) | `01-context/activity-log.md` (live file keeps ~30 newest entries; older → `activity-archive/`) |
 | Patterns, quirks, and half-formed observations | `01-context/insights.md` |
 | Ecosystem knowledge — platform conventions, vendor APIs, gotchas (if relevant) | `01-context/domain-context.md` |
 | Specs, design docs, kickoff notes, ADRs | `02-deliverables/` |
@@ -87,32 +91,37 @@ A few principles for how to actually do the work. Drawn from Andrej Karpathy's g
 {{PRINCIPAL_USER_FIRST}} works across multiple Claude surfaces: Claude.ai chats, Cowork on the desktop, Claude Code in the terminal, and Cursor in the editor. Each surface is effectively a separate conversation with no shared memory. The project folder is how those surfaces stay in sync — but only if it actually reflects reality. Memory upkeep is part of the work, not a chore at the end of it.
 
 **Resume discipline — at session start, read in this order:**
-1. This file (`AGENTS.md`) for project orientation.
-2. `01-context/state.md` for what is happening *right now*.
-3. The most recent 5 entries in `01-context/activity-log.md` for chronology.
-4. Open items in `01-context/decisions-log.md`.
+1. This file (`AGENTS.md`) for orientation (skip Working Style / Git if you already know this project).
+2. `01-context/state.md` only — it must answer focus, blockers, and resume notes. Cap ≤150 lines; if over, run `/trim-state` before relying on it.
+3. Open rows in `decisions-log.md` **only if** state's Awaiting section is empty or says to see the decisions log.
+4. `activity-log.md` — **skip by default.** Read the last 2–3 entries only when `state.md` is stale (>3 days) or Resume Notes are blank.
+5. `insights.md` — never at session start unless the task is research/strategy.
+6. Never load `state-archive.md` or `activity-archive/` unless you need history.
 
 If `state.md` is current, the chat history should be irrelevant to resumption.
+
+**State write rules:** Never append a status banner. Rewrite the current row; move superseded text to `state-archive.md`. One Awaiting table only (blocking items).
 
 **Checkpoint triggers: update the matching file as part of the step when:**
 
 | Event | Update |
 |---|---|
-| A decision is made (closed or opened) | `decisions-log.md` |
+| A decision is made (closed or opened) | `decisions-log.md` (if an insight graduated into it, remove or archive that insight) |
 | A finding, quirk, gotcha, or pattern is discovered | `insights.md` |
-| A meaningful step completes (commit, deploy, gate passed, file created, milestone met) | `activity-log.md` (append) and `state.md` (refresh in-progress section) |
-| External system state changes (Lambda deployed, secret stored, schedule turned on, data mutated) | `state.md` → External Systems State |
-| You pause for human review or sign-off | `state.md` → Awaiting Human Decision |
+| A meaningful step completes (commit, deploy, gate passed, file created, milestone met) | `activity-log.md` (append) and `state.md` (refresh — rewrite, don't append banners) |
+| External system state changes (Lambda deployed, secret stored, schedule turned on, data mutated) | `state.md` → External Systems State (tables only) |
+| You pause for human review or sign-off | `state.md` → Awaiting Human Decision (blocking only) |
+| `state.md` would exceed 150 lines | trim into `state-archive.md` first (`/trim-state` or as part of `/checkpoint`) |
 | You sense context-window pressure or are about to be compacted | full flush of `state.md` first, then continue |
-| {{PRINCIPAL_USER_FIRST}} says "checkpoint" or "save state" or runs `/checkpoint` | full pass: state, activity log, decisions, insights — then commit |
+| {{PRINCIPAL_USER_FIRST}} says "checkpoint" or "save state" or runs `/checkpoint` | full pass: state (with trim gate), activity log, decisions, insights — then memory commit + push |
 
-**Commit discipline.** Commit after each significant checkpoint, not in batches at session end. The gap between *logged* and *committed* is what bites at thread-switch time. If you logged a deploy to `state.md` but haven't committed, the next surface won't see it.
+**Commit discipline.** Memory commits after each significant checkpoint, not batched at session end (see Git Operations). The gap between *logged* and *committed* is what bites at thread-switch time.
 
 **Visibility.** When you update a memory file, say so out loud: "Logged decision X to decisions-log.md," "Refreshed state.md to reflect the deployed Lambda." This makes the discipline observable — {{PRINCIPAL_USER_FIRST}} can see when it's slipping and prompt you.
 
-**If your context gets compacted mid-session:** re-read `AGENTS.md`, `01-context/state.md`, and the most recent activity-log entry before continuing. Compaction is a mini session-start.
+**If your context gets compacted mid-session:** re-read `AGENTS.md` and `01-context/state.md` before continuing. Compaction is a mini session-start (still skip activity-log unless Resume Notes are blank).
 
-**The mental model:** `state.md` is the live dashboard. `activity-log.md` is the chronological journal. `decisions-log.md` is the ledger. `insights.md` is the working-memory scratchpad. Between the four, no Claude agent should ever need {{PRINCIPAL_USER_FIRST}} to re-explain context that was already established.
+**The mental model:** `state.md` is the live dashboard. `state-archive.md` is overflow history. `activity-log.md` is the chronological journal. `decisions-log.md` is the ledger. `insights.md` is the working-memory scratchpad. Between these, no Claude agent should ever need {{PRINCIPAL_USER_FIRST}} to re-explain context that was already established.
 
 ## Voice and Tone for Any Content You Draft
 

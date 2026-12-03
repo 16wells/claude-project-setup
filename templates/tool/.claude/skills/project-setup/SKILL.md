@@ -162,6 +162,17 @@ Wait for the user's review before declaring complete.
 
 ---
 
+## Memory tiers (tools)
+
+Ask which tier applies before copying the full tree:
+
+| Tier | When | Create |
+|---|---|---|
+| **Active** | Weekly or ongoing work | Full quartet + `state-archive.md` + iterative-memory rules + `/checkpoint` + `/trim-state` |
+| **Dormant** | Quiet / AGENTS-only today | `AGENTS.md` (if missing) + thin `01-context/state.md` only (Where Things Stand = dormant, Most Recent Commit, Resume Notes = how to wake). Skip activity/insights/decisions until the first real working session, then upgrade to Active. |
+
+If the folder is **AGENTS-only** (has `AGENTS.md`, no `01-context/`), offer thin vs full explicitly — do not silently copy the entire template.
+
 ## Retrofit Procedure
 
 **Core principle: merge intelligently, never overwrite silently.** The user has already put effort into this folder. Your job is to add missing template pieces, not to second-guess what they've built.
@@ -236,13 +247,14 @@ Wait for the user's confirmation before proceeding.
 For each missing file, copy from the template and then fill placeholders using the understanding the user confirmed in Step 3. Leave `TODO:` markers only for things that remained genuinely unknown after Tiers 1–4 and the draft-understanding review.
 
 **About the memory and contextual files:**
-- `01-context/state.md` — **always create if missing.** This is the central piece of the iterative-memory model. If you can build a real state from existing artifacts (recent commits, last few activity-log entries, contents of an active `02-deliverables/{slug}/` subfolder), do — that's effectively a reconcile pass folded into the retrofit. If nothing's in flight, leave the sections empty with headers in place.
-- `01-context/insights.md` — always create if missing. Fill the `{{PROJECT_DISPLAY_NAME}}` and `{{LAST_UPDATED}}` tokens. Seed `{{INITIAL_INSIGHTS}}` with any observations you gathered from Tier 1 mining. If nothing surfaced, leave it empty.
+- `01-context/state.md` — **always create if missing** (both tiers). For Active: full dashboard shape, ≤150 lines. For Dormant: thin — dormant status, last SHA, how to wake. If you can build a real state from existing artifacts, do — that's a reconcile pass folded into retrofit.
+- `01-context/state-archive.md` — create for Active tier (empty archive stub). Skip for Dormant.
+- `01-context/insights.md` / `activity-log.md` / `decisions-log.md` — create if missing on **Active** tier. On Dormant, skip until the first real working session.
 - `01-context/domain-context.md` — only create if the tool plugs into a non-trivial ecosystem (vendor APIs with gotchas, platform conventions, open-source release context). If the tool is self-contained, do not create this file in retrofit. Ask the user if it's ambiguous.
 
 For missing subfolders, create them with a `.gitkeep`.
 
-For the missing `.claude/` setup, copy over `.claude/commands/` (including `checkpoint.md`), `.claude/rules/` (including `iterative-memory.md`), and `.claude/skills/project-setup/` from the template. Also copy `.cursor/rules/iterative-memory.mdc`. These don't contain placeholders, so no filling needed.
+For the missing `.claude/` setup, copy over `.claude/commands/` (including `checkpoint.md` and `trim-state.md`), `.claude/rules/` (including `iterative-memory.md`), and `.claude/skills/project-setup/` from the template. Also copy `.cursor/rules/iterative-memory.mdc`. These don't contain placeholders, so no filling needed.
 
 ### Step 6: Surgical additions to existing files
 

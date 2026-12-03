@@ -16,7 +16,9 @@
 - Finished deliverables → they live in `02-deliverables/` or `03-assets/`
 - External dependencies we're waiting on → go to `decisions-log.md` under Outstanding External Dependencies
 
-**When an insight graduates:** If an insight turns into a concrete decision, move it (or a summary of it) to `decisions-log.md` and note the date. Keep this file as the record of how you got there.
+**When an insight graduates:** If an insight turns into a concrete decision, move a summary to `decisions-log.md` and **remove or archive the insight here** (don't leave duplicates). `/checkpoint` and `/log-decision` should enforce this.
+
+**Rotation:** Insights dormant >~90 days → move to `01-context/insights-archive.md` or delete if superseded. Do not load the archive at session start. Session start skips this file unless the task is research/strategy.
 
 **Keep entries dated and short.** One or two bullets per insight. If an insight needs a full page, it probably belongs in a proper deliverable.
 

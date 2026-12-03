@@ -4,6 +4,12 @@ All notable changes to this template system.
 
 ## Unreleased
 
+- **Lean state dashboard (≤150 lines) + `state-archive.md`.** Status banners forbidden; superseded text archives under dated headings. `/trim-state` command added; `/checkpoint` enforces the trim gate. Session start reads `AGENTS.md` → `state.md` only by default (activity-log skipped unless state is stale).
+- **Git policy split.** Memory commits/pushes allowed without asking; product/code commits ask first; nested workstream repos follow their own PR/branch rules.
+- **Workstream pointers.** Umbrella `state.md` keeps a one-line pointer table; `01-context/workstream-state.template.md` (client) is the copy source for `workstreams/<name>/state.md`.
+- **Activity/insights rotation.** Live activity-log keeps ~30 newest entries (`activity-archive/YYYY-Qn.md` for older); insights graduate out on decision and dormant >~90 days move to `insights-archive.md`.
+- **Tiered adoption.** Active = full quartet; dormant tools/products may use thin `state.md` only until first real session. Sites `CLAUDE.md` memory bullet updated to match.
+- **Cursor iterative-memory.mdc** session-start list now matches AGENTS (`AGENTS.md`, not `CLAUDE.md`).
 - **AGENTS.md is the single project guide.** Each template ships `AGENTS.md` (the old `CLAUDE.md` content) plus a `CLAUDE.md` stub that imports it with `@AGENTS.md`. `.claude/rules/iterative-memory.md` is a pointer to the guide's "Iterative Memory" section. Retrofit converts an old content-bearing `CLAUDE.md` into `AGENTS.md` plus the stub.
 - **Template AGENTS.md trimmed.** Current Status points to `01-context/state.md` and holds stable facts only (`{{CURRENT_STATUS_BULLETS}}` is now `{{STABLE_FACTS_BULLETS}}`); no "Last updated" footer; no `/project-setup` section; checkpoint triggers in plain wording.
 - **`/project-setup` rules:** on an existing folder it picks retrofit or reconcile from what is there and asks when unclear; `TODO: [question]` markers are allowed for unknown facts and listed in the report; thin starter files are fine; the target folder is confirmed in every mode.

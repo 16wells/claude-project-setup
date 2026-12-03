@@ -1,23 +1,25 @@
 # Activity Log — {{CLIENT_NAME}}
 
-> **Cross-surface handoff file.** This is how a Claude agent in Cowork knows what a Claude agent in Chat (or Claude Code) already worked on, and vice versa. Every session appends one entry. Read the most recent 5–10 entries at the start of a work session before doing anything.
+> **Cross-surface handoff file.** Every meaningful session appends one entry. **Session start skips this file by default** — read the last 2–3 entries only when `state.md` is stale (>3 days) or Resume Notes are blank. Do not load archive files unless you need history.
 
 ## How to Use This File
 
-**At the start of a session** — scan the last few entries to see:
+**When you do read it** — scan the newest entries for:
 - What was the previous agent working on?
 - What's in progress but not finished?
 - Were any decisions logged that I should know about?
 - Is anything queued up for me specifically?
 
-**At the end of a session** — append a new entry with:
+**When logging** — append a new entry with:
 - Date (ISO format: `2026-04-17`)
-- Surface (Cowork, Claude Code, Claude.ai Chat, or Claude.ai Project)
+- Surface (Cowork, Claude Code, Cursor, Claude.ai Chat, or Claude.ai Project)
 - What you did (brief — one or two sentences per item)
 - What's in progress / partial
 - What's queued for next session
 
-**Keep entries short.** This file is read at the top of every session. If it gets bloated, it stops getting read. Aim for 5–10 lines per entry max. Details belong in the decisions log or the actual deliverable file.
+**Keep entries short.** Aim for 5–10 lines per entry max. Details belong in the decisions log or the actual deliverable file.
+
+**Rotation:** Keep roughly the **newest ~30 entries** in this live file. Move older entries to `01-context/activity-archive/YYYY-Qn.md` during `/checkpoint` or `/trim-state`. Newest-first in both places.
 
 **Do not duplicate the decisions log.** If a decision was made, log it in `decisions-log.md` and reference it here — don't restate it.
 

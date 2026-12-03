@@ -1,6 +1,6 @@
 # Placeholder Map
 
-> **Note on the iterative-memory model.** As of the 2026-05-08 upgrade, the templates use *iterative* memory upkeep instead of session-end discipline. Memory files (`state.md`, `activity-log.md`, `decisions-log.md`, `insights.md`) are updated as the work happens, gated by checkpoint triggers documented in each project's `AGENTS.md`. The file `01-context/state.md` — "what is happening right now" — is the live dashboard, with a per-sub-project version under `02-deliverables/{slug}/state.md` for retainers with multiple active sub-projects.
+> **Note on the iterative-memory model.** Templates use *iterative* memory upkeep. Memory files (`state.md`, `state-archive.md`, `activity-log.md`, `decisions-log.md`, `insights.md`) update as work happens, gated by checkpoint triggers in each project's `AGENTS.md`. `01-context/state.md` is a **≤150-line** live dashboard (Where Things Stand + one focus + blocking awaits + external tables + ≤3 resume notes). Overflow goes to `state-archive.md`. Multi-workstream umbrellas keep a pointer table in umbrella state and lean detail in `workstreams/<name>/state.md` (copy from `01-context/workstream-state.template.md` on client projects). Session start reads AGENTS + `state.md` only by default. `/trim-state` and `/checkpoint` enforce the cap.
 >
 > **Note on the three templates.** As of the 2026-05-12 upgrade, this repo ships three templates: `client-project/` (engagements delivered to a client), `internal-product/` (products owned by the practice with a buyer being designed for), and `tool/` (utilities for own/team/public use, no buyer being designed for). See each template's `.claude/skills/project-setup/SKILL.md` for the full procedure for that type.
 
@@ -165,16 +165,17 @@ Used in all three templates with slight variations:
 
 ## State Tokens (01-context/state.md)
 
-The state file is the live in-flight dashboard. Most of its content is filled iteratively as the project moves, not at scaffolding time. Only a few tokens get filled when the file is first created.
+The state file is the live in-flight dashboard (**≤150 lines**). Most content is filled iteratively. Only a few tokens get filled at scaffold time. `state-archive.md` uses `{{CLIENT_NAME}}` or `{{PROJECT_DISPLAY_NAME}}` only.
 
 | Token | What goes in it | Format |
 |---|---|---|
-| `{{ACTIVE_SUBPROJECT_SLUG}}` | Slug of the sub-project that is currently active. For greenfield with no work yet, use `none-yet`. For a single-project engagement, the project slug. For multi-sub-project retainers, the slug of whichever sub-project is in flight. | Single token (lowercase, hyphenated) |
-| `{{INITIAL_STATE_NOTE}}` | A one- or two-line note about the project's starting condition. Fine to leave empty after the first real session. Greenfield default: "Project just kicked off — no in-flight work yet. Awaiting first working session." | Short prose, or empty |
+| `{{ACTIVE_SUBPROJECT_SLUG}}` | Slug of the sub-project / workstream currently in focus. For greenfield with no work yet, use `none-yet`. For multi-workstream umbrellas, the current focus slug (other streams appear only as pointer-table rows). | Single token (lowercase, hyphenated) |
+| `{{INITIAL_STATE_NOTE}}` | A one- or two-line note about the project's starting condition. Fine to leave empty after the first real session. Greenfield default: "Project just kicked off — no in-flight work yet. Awaiting first working session." Dormant tools: "Dormant — wake by filling Resume Notes and running a working session." | Short prose, or empty |
 | `{{EXTERNAL_SYSTEMS_INVENTORY_HINTS}}` | One-line hint about what external systems this engagement is expected to touch — sets the agent up to populate the inventory tables below it. Empty for advisory engagements. | Short prose, or empty |
 | `{{LAST_UPDATED_SURFACE}}` | Which surface last touched the state file. Useful for cross-surface debugging. | One of: Cowork / Claude Code / Cursor / Claude.ai chat |
+| `{{WORKSTREAM_NAME}}` | Display name when copying `workstream-state.template.md` into `workstreams/<name>/state.md` | Single line |
 
-The deeper tables (Deployed Services, Cloud Resources, Third-Party API State, Secrets, Scheduled Jobs, Production Data State, Open Risks, Resume Notes) are filled iteratively — empty rows when the file is first created. Per-sub-project state files under `02-deliverables/{slug}/state.md` follow the same shape and are created on demand by the sub-project's first working session.
+Tables (Deployed Services, Cloud Resources, etc.) and Resume Notes are filled iteratively. Per-workstream state files follow the lean template in `01-context/workstream-state.template.md` (client) or the same section shape as umbrella `state.md`.
 
 ## Drive Index Tokens (`templates/client-project/01-context/drive-index.md`)
 
@@ -283,7 +284,7 @@ Both `internal-product/01-context/product-charter.md` and `tool/01-context/tool-
 
 The READMEs in `03-assets/`, `04-research/`, and `05-build/` are generic and do not contain placeholders. They can be used as-is for most projects. If a specific project needs custom wording (e.g., naming specific competitors in `04-research/README.md`), edit directly rather than adding new placeholders.
 
-The rule files (`.claude/rules/iterative-memory.md`, `.cursor/rules/iterative-memory.mdc`) and the `/checkpoint` command (`.claude/commands/checkpoint.md`) are also placeholder-free. They're verbatim across every project — that's intentional.
+The rule files (`.claude/rules/iterative-memory.md`, `.cursor/rules/iterative-memory.mdc`) and the `/checkpoint` / `/trim-state` commands are also placeholder-free (except workstream-state.template.md). They're verbatim across every project — that's intentional.
 
 ## Adding New Placeholders
 

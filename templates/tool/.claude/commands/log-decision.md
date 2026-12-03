@@ -13,6 +13,8 @@ If the argument doesn't specify which section, ask the user before writing.
 
 After adding the row, update the Change Log at the bottom of the file with today's date and a one-line description of what changed.
 
+If this decision graduated from an insight in `01-context/insights.md`, remove or archive that insight entry so it doesn't linger as a duplicate.
+
 Also append a brief note to `01-context/activity-log.md` referencing the decision so the activity log stays in sync.
 
 Arguments: $ARGUMENTS

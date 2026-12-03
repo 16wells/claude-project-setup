@@ -1,41 +1,60 @@
 # State — {{PROJECT_DISPLAY_NAME}}
 
-> **What is happening right now.** This file is the single source of truth for the project's *in-flight* reality. A fresh agent reading just `AGENTS.md` + this file should be able to pick up where the last session left off, without consulting any chat history.
+> **What is happening right now.** A fresh agent reading `AGENTS.md` + this file should pick up without chat history.
 >
-> Keep this file lean — **~200 lines max.** When detail ages out, move it to `activity-log.md` (chronology) or to the relevant deliverable file. This file is not a second activity log.
+> **Hard cap: ≤150 lines.** This is a dashboard, not a second activity log. When detail ages out or is superseded, move it verbatim under a dated heading in `state-archive.md` (or to `activity-log.md` / a deliverable). **Never append a status banner** — rewrite the current row; archive the old text.
+>
+> Do not load `state-archive.md` at session start unless you need history.
 
 ---
 
-## Active Sub-Project
+## Where Things Stand
 
-**Sub-project:** {{ACTIVE_SUBPROJECT_SLUG}}
-**Folder:** `02-deliverables/{{ACTIVE_SUBPROJECT_SLUG}}/`
-**Per-sub-project state file:** `02-deliverables/{{ACTIVE_SUBPROJECT_SLUG}}/state.md` *(if multiple sub-projects exist on this engagement, each has its own; this top-level file is the meta-pointer)*
+> Current truth only — no history. Short table or bullets. Rewrite rows in place.
+
+| Area | State | Source / link |
+|---|---|---|
+| | | |
 
 {{INITIAL_STATE_NOTE}}
 
 ---
 
+## Active Focus / Workstreams
+
+> **Single-track product:** fill Sub-project + Folder below.
+> **Multi-workstream umbrella:** keep the pointer table current. Detail lives in `workstreams/<name>/state.md` (create that lean file when a workstream is active for more than one session). Do not dump every workstream's narrative into this file.
+
+**Sub-project / focus:** {{ACTIVE_SUBPROJECT_SLUG}}
+**Folder:** `02-deliverables/{{ACTIVE_SUBPROJECT_SLUG}}/` or `workstreams/{{ACTIVE_SUBPROJECT_SLUG}}/`
+
+| Workstream | One-line status | State file / Linear |
+|---|---|---|
+| *(single-track: one row, or "n/a — single track")* | | |
+
+---
+
 ## In-Progress Work
 
-> What is actively being worked on right now — the next concrete action, the surface it's happening on, and the step within that work.
+> One focus only — not a session diary.
 
 - **Focus:**
 - **Surface:** *(Cowork / Claude Code / Cursor / Claude.ai chat)*
-- **Step:**
+- **Step:** *(next concrete action)*
 - **Last touched file(s):**
 
 ---
 
 ## Awaiting Human Decision
 
-> Open questions blocking forward motion. Each item should state the question and the explicit options on the table — not "we need to discuss X" but "X: option A is …, option B is …, leaning toward A because …."
+> **Blocking** questions only. One table — never stack dated duplicate sections.
+> Full open set (including non-blocking) lives in `decisions-log.md`. Link there for non-blocking items.
 
 | Opened | Question | Options on the table | Leaning |
 |---|---|---|---|
 | | | | |
 
-If nothing is awaiting a decision, write "None — agent is unblocked."
+If nothing is blocking, write "None — agent is unblocked."
 
 ---
 
@@ -44,15 +63,13 @@ If nothing is awaiting a decision, write "None — agent is unblocked."
 - **SHA:**
 - **Subject:**
 - **What it landed:**
-- **What it intentionally did NOT land:** *(scope cuts, deferred work, known-broken corners — call them out so the next reader doesn't think they were missed)*
+- **What it intentionally did NOT land:**
 
 ---
 
 ## External Systems State
 
-> For technical projects, an inventory of real-world resources the project has touched. The file system alone won't show you what's live in AWS, what's stored in Secrets Manager, or whether the cron is currently scheduled. This section bridges that gap.
->
-> If the project is purely advisory (strategy, copy, audits) and touches no external systems, write "None — engagement is advisory."
+> Tables only — no narrative banners. Advisory / pre-build: "None yet."
 
 {{EXTERNAL_SYSTEMS_INVENTORY_HINTS}}
 
@@ -82,21 +99,22 @@ If nothing is awaiting a decision, write "None — agent is unblocked."
 | | | | | |
 
 ### Production Data State
-> If the project mutates real data, what state is it in? Any in-flight regression, partial recovery, or known divergence between source and target.
+> In-flight mutation, partial recovery, or known source/target divergence — one short paragraph max.
 
 ---
 
 ## Open Risks / Known Mid-Recovery Items
 
-> Things that are explicitly half-done. The "I bumped into this and it's not fixed yet" list. Resolve and remove items as they get cleaned up.
-
-- *(none / list)*
+- *(none / list — remove items when cleaned up)*
 
 ---
 
 ## Resume Notes for the Next Agent
 
-> The shortest possible "do this next" message — what the next session should do first. One or two bullets. If it's longer than that, the active work is in `02-deliverables/{slug}/`, the chronology is in `activity-log.md`, and this section just points there.
+> ≤3 bullets. Multi-stream: which workstream to open next. Longer detail belongs in that workstream's `state.md` or a deliverable.
+
+1.
+2.
 
 ---
 

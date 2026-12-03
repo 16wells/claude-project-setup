@@ -161,6 +161,14 @@ Wait for the user's review before declaring complete.
 
 ---
 
+## Memory shape (clients)
+
+Client engagements are **Active** by default: full `01-context` quartet + `state-archive.md` + iterative-memory + `/checkpoint` + `/trim-state`. `state.md` hard cap is **≤150 lines**; multi-workstream umbrellas use a pointer table and `workstreams/<name>/state.md` (copy from `01-context/workstream-state.template.md`).
+
+If retrofit finds parallel memory outside the template (e.g. root `INSIGHTS.md` / `TODOS.md` / `context/`), propose collapsing into `01-context/` or document an intentional exception in `AGENTS.md` — do not leave two systems.
+
+Also copy `/trim-state` and ensure Cursor `iterative-memory.mdc` matches the cheap session-start order (AGENTS → state only by default).
+
 ## Retrofit Procedure
 
 **Core principle: merge intelligently, never overwrite silently.** The user has already put effort into this folder. Your job is to add missing template pieces, not to second-guess what they've built.
@@ -237,13 +245,14 @@ Wait for the user's confirmation before proceeding.
 For each missing file, copy from the template and then fill placeholders using the understanding the user confirmed in Step 3. Leave `TODO:` markers only for things that remained genuinely unknown after Tiers 1–4 and the draft-understanding review.
 
 **About the memory and contextual files:**
-- `01-context/state.md` — **always create if missing.** This is the central piece of the iterative-memory model. If you can build a real state from existing artifacts (recent commits, last few activity-log entries, contents of an active `02-deliverables/{slug}/` subfolder), do — that's effectively a reconcile pass folded into the retrofit. If nothing's in flight, leave the sections empty with headers in place.
+- `01-context/state.md` — **always create if missing.** Lean dashboard (≤150 lines). If you can build a real state from existing artifacts (recent commits, last few activity-log entries, active deliverables/workstreams), do — that's effectively a reconcile pass folded into the retrofit. If nothing's in flight, leave the sections empty with headers in place.
+- `01-context/state-archive.md` — create if missing (empty stub).
 - `01-context/insights.md` — always create if missing. Fill the `{{CLIENT_NAME}}` and `{{LAST_UPDATED}}` tokens. Seed `{{INITIAL_INSIGHTS}}` with any observations you gathered from Tier 1 mining. If nothing surfaced, leave it empty.
 - `01-context/marketing-context.md` — only create if the engagement is marketing-led. If marketing isn't the focus, do not create this file in retrofit. Ask the user if it's ambiguous.
 
 For missing subfolders, create them with a `.gitkeep`.
 
-For the missing `.claude/` setup, copy over `.claude/commands/` (including `checkpoint.md`), `.claude/rules/` (including `iterative-memory.md`), and `.claude/skills/project-setup/` from the template. Also copy `.cursor/rules/iterative-memory.mdc`. These don't contain placeholders, so no filling needed.
+For the missing `.claude/` setup, copy over `.claude/commands/` (including `checkpoint.md` and `trim-state.md`), `.claude/rules/` (including `iterative-memory.md`), and `.claude/skills/project-setup/` from the template. Also copy `.cursor/rules/iterative-memory.mdc`. These don't contain placeholders, so no filling needed.
 
 ### Step 6: Surgical additions to existing files
 
